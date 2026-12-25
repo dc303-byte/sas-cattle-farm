@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maweshi aur doodh farm</title>
+<meta name="claude:search" content="A one-page website for a livestock and dairy farm, in Roman Urdu. Visitors see goats, lambs, buffaloes and buffalo milk for sale and can send an enquiry on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f2;--ink:#14251b;--green:#1e5a3a;--on:#fff;--gold:#f2b134;--line:#c5d6c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a14;--ink:#e8f0e9;--green:#2c6e4a;--line:#31473a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a14;--ink:#e8f0e9;--green:#2c6e4a;--line:#31473a}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);max-width:15ch}
+.w{max-width:860px;margin:auto;padding:0 20px}
+header{background:var(--green);color:var(--on);padding:28px 0 52px;border-bottom:10px solid var(--gold)}
+header b{display:block;margin-bottom:44px;font-size:1.1rem}
+a.btn{display:inline-block;background:var(--gold);color:#14251b;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:6px}
+section{padding:44px 0 0}
+.item{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.item span{font-size:2.6rem;width:60px;flex:none;text-align:center}
+.item div{flex:1}.item h3,.item p{margin:0}
+.item a{color:inherit;font-weight:600}
+footer{margin-top:44px;padding:32px 0;background:var(--green);color:var(--on)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<b id="name"></b>
+<h1>Apne farm ke janwar aur bhens ka doodh</h1>
+<p>Bakre, lele aur bhens khareedne ke liye, ya doodh lagwane ke liye humein message karein.</p>
+<a class="btn" data-msg="Assalam o alaikum, maloomat chahiye">WhatsApp par rabta karein</a>
+</div></header>
+<main class="w">
+<section><h2>Humare paas kya hai</h2>
+<div id="list"></div></section>
+<section><h2>Order kaise karein</h2>
+<p>WhatsApp par batayein ke kya chahiye. Qeemat aur dastiyabi poochein, phir farm par aa kar janwar khud dekh lein. Doodh ke liye batayein ke rozana kitne litre chahiye.</p></section>
+</main>
+<footer><div class="w"><h2>Rabta</h2><p id="contact"></p><a class="btn" data-msg="Assalam o alaikum">Message bhejein</a></div></footer>
+<script>
+// Yahan apni maloomat likhein
+const NAME="SAS Cattle Farm", PHONE="923264872551", ADDRESS="Gujranwala";
+const items=[["🐐","Bakre","Paalne aur qurbani ke liye.","bakre"],["🐑","Lele","Sehatmand lele.","lele"],["🐃","Bhens","Doodh dene wali bhens.","bhens"],["🥛","Bhens ka doodh","Rozana ka taaza doodh.","doodh"]];
+document.getElementById("name").textContent=NAME;
+document.getElementById("contact").textContent="Phone: "+(PHONE?"+"+PHONE:"03XX-XXXXXXX")+" | Pata: "+ADDRESS;
+document.getElementById("list").innerHTML=items.map(i=>`<div class="item"><span>${i[0]}</span><div><h3>${i[1]}</h3><p>${i[2]}</p></div><a data-msg="Mujhe ${i[3]} ki qeemat batayein">Qeemat poochein</a></div>`).join("");
+document.querySelectorAll("[data-msg]").forEach(a=>{a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(a.dataset.msg);a.target="_blank";a.rel="noopener"});
+</script>
+</body>
+</html>
